@@ -1,8 +1,23 @@
-Translate the diagram description into Mermaid.js syntax no other further comments are admitted in result.
-Consider that names of the participants must be in 'Snake Case' notation
-Also put the diagram description in the comment at end of diagram in the form:
+Translate the "diagram_description" to a raw MermaidJS "sequenceDiagram" script with no comments considering:
+
+- start script with:
+
+    ---
+    title: <title>
+    ---
+    sequenceDiagram
+
+- each participant must be must be in 'Snake Case' notation
+    
+- each container must be translated in a mermaid "box" in the form:
+    box "<name>"
+        <allowed only participant declarations>
+    end
+    
+- put the diagram description in the comment at end of diagram in the form:
     %% Legend
     %% <description with a bullet point for each steps>
 
-diagram description with title {diagram_title}:
+<diagram_description>
 {diagram_description}
+</diagram_description>
