@@ -1,17 +1,24 @@
-    translate the json data representing a diagram's data into a MermaidJS "flowchart" script considering:
-    - start script with:
+Translate the "diagram_description" to a raw MermaidJS "flowchart" script with no comments considering:
+
+- start script with:
+    ---
+    title: <title>
+    ---
     flowchart TD
-    
-    - each participant must be translated in a mermaid "round edges node" element in the form:
-        "<camel case name>"(<name>)
-    - each container must be translated in a mermaid "subgraph" in the form:
-        subgraph "<name>"
-            <children participants' relations>
-        end
-    - put the diagram description in the comment at end of diagram in the form:
-        %% Legend
-        %% <description with a bullet point for each steps>
-    
-    description:
-    {diagram_description}
+
+- each participant must be translated in a mermaid "round edges node" element in the form:
+    "<camel case name>"(<name>)
+
+- each container must be translated in a mermaid "subgraph" in the form:
+    subgraph "<name>"
+        <children participants' relations>
+    end
+
+- put the diagram description in the comment at end of diagram in the form:
+    %% Legend
+    %% <description with a bullet point for each steps>
+
+<diagram_description>
+{diagram_description}
+</diagram_description>
 
