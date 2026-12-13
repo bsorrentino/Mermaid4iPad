@@ -7,7 +7,6 @@
 
 import SwiftUI
 import AppSecureStorage
-import OpenAI
 import AIAgent
 import Commons
 
@@ -60,30 +59,19 @@ class OpenAIObservableService : ObservableObject {
         return true
     }
 
-    var openAI: OpenAI? {
-
-        guard let openAIKey  else {
-            status = .Error("api key not found!")
-            return nil
-        }
-        let config = OpenAI.Configuration( token: openAIKey )
-        return OpenAI( configuration: config )
-
-    }
 
     @MainActor
     func updateDiagram( input: String, instruction: String ) async -> String? {
         
-        guard let openAI /*, let  openAIModel */, case .Ready = status else {
-            return nil
-        }
+
+        let model = openAI( model: openAIModel, apiKey: inputApiKey)
         
         self.status = .Processing
         
         do {
             
-            if let content = try await AIAgent.updateDiagram(openAI: openAI,
-                                                      withModel: openAIModel,
+            if let content = try await AIAgent.updateDiagram(
+                                                      withModel: model,
                                                       input: input,
                                                       withInstruction: instruction) {
                 
@@ -117,7 +105,7 @@ extension OpenAIObservableService {
     @MainActor
     func processImageWithAgents<T:AgentExecutorDelegate>( imageData: Data, delegate:T ) async -> String? {
         
-        guard let openAI, case .Ready = status else {
+        guard case .Ready = status else {
             delegate.progress("WARNING: OpenAI API not initialized")
             return nil
         }
@@ -126,16 +114,18 @@ extension OpenAIObservableService {
         
         do {
             
+            let visionModel = openAI( model: visionModel, apiKey: inputApiKey)
+            let model = openAI( model: openAIModel, apiKey: inputApiKey)
+
+            
             async let translateDrawing = DEMO_MODE ?
                 try translateDrawingToMermaidWithDiagramDescription( fromJSONFile: "describe_sequence02_result",
                                                                      withVisionModel: visionModel,
-                                                                     withModel: openAIModel,
-                                                                     openAI: openAI,
+                                                                     withModel: model,
                                                                      delegate:delegate) :
                 try translateDrawingToMermaid( imageValue: DiagramImageValue.data(imageData),
                                                withVisionModel: visionModel,
-                                               withModel: openAIModel,
-                                               openAI: openAI,
+                                               withModel: model,
                                                delegate:delegate);
 
             

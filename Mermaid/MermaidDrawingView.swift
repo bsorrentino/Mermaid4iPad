@@ -6,8 +6,8 @@
 
 import SwiftUI
 import PencilKit
-import AIAgent
 import Commons
+import AIAgent
 
 struct MermaidDrawingView: View {
     @Environment( \.colorScheme) var colorScheme

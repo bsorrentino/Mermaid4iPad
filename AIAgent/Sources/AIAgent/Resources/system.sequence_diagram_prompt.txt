@@ -1,0 +1,27 @@
+Convert the JSON in `<diagram_description>` into a valid Mermaid `sequenceDiagram` script. Output ONLY the Mermaid code block.
+
+Rules:
+* Start with:
+  ```
+  ---
+  title: <title>
+  ---
+  sequenceDiagram
+  ```
+* For each element in `participants`, declare a participant using an identifier with spaces replaced by `_` and keep the original label as an alias:
+`participant <idp> as <alias>` (e.g., `participant Booking_system as Booking system`).
+From now you MUST use `<idp>` instead of `<id>`
+* For each item in `relations`, write a message line in order using `source` -> `target` mapped to equivalent participant `<idp>`:
+- Use `->>` for requests/actions and `-->>` for responses/results (such as "Available rooms", "Payment authorized", "Booking confirmed").
+- Format: `<source> <arrow> <target>: <description>`
+* Put the diagram description in the comments at end of diagram in the form:
+  ```
+  %% Legend
+  %% <description with a bullet point for each steps>
+  %% ...
+  %% ...
+  ```
+
+<diagram_description>
+{diagramDescriptionAsJson}
+</diagram_description>
