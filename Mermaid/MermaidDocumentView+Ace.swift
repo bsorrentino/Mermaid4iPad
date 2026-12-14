@@ -32,7 +32,6 @@ struct MermaidDocumentViewAce : View  {
     
     @StateObject var document: MermaidObservableDocument
     @StateObject private var openAIService = OpenAIObservableService()
-    @StateObject var networkService = NetworkObservableService()
     
     @State var isOpenAIVisible  = false
     
@@ -84,7 +83,6 @@ struct MermaidDocumentViewAce : View  {
                         editorViewId += 1
                     }
                 }
-                .environmentObject(networkService)
                 
             }
         }
@@ -133,7 +131,6 @@ extension MermaidDocumentViewAce {
         NavigationStack {
             MermaidDrawingView( service: openAIService,
                                  document: document )
-            .environmentObject(networkService)
             
         }
         
@@ -247,7 +244,6 @@ extension MermaidDocumentViewAce {
         }
         .accessibilityIdentifier("diagram_preview")
         .padding(.leading, 15)
-//        .networkEnabled(networkService)
         
     }
     
@@ -266,7 +262,7 @@ extension MermaidDocumentViewAce {
         }
         label: {
             Label {
-                Text("OpenAI Editor")
+                Text("AI Editor")
             } icon: {
                 #if __OPENAI_LOGO
                 // [How can I set an image tint in SwiftUI?](https://stackoverflow.com/a/73289182/521197)
@@ -285,7 +281,6 @@ extension MermaidDocumentViewAce {
             .labelStyle(.iconOnly)
         }
         .accessibilityIdentifier("openai")
-        .networkEnabled(networkService)
     }
     
 }

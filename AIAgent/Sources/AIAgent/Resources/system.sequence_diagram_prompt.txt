@@ -23,5 +23,5 @@ From now you MUST use `<idp>` instead of `<id>`
   ```
 
 <diagram_description>
-{diagramDescriptionAsJson}
+{diagram_description}
 </diagram_description>

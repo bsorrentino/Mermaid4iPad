@@ -295,39 +295,50 @@ final class MermaidAppUITests: XCTestCase {
     }
 
     
-    func testOpenAI() throws {
-        self.app = XCUIApplication()
-        
-        guard let app else { XCTFail( "error creating XCUIApplication instance") ; return }
-
+    private func openAIEditor(in app: XCUIApplication) {
         app.launch()
+        let editor = app.buttons["openai"]
+        if !editor.waitForExistence(timeout: 3) {
+            app.typeKey("n", modifierFlags: .command)
+        }
+        XCTAssertTrue(editor.waitForExistence(timeout: 10), app.debugDescription)
+        editor.tap()
+    }
 
-            
-        XCTAssertTrue(  app.collectionViews.element.waitForExistence(timeout: 10) )
-
-        let predicate = NSPredicate(format: "label beginswith 'Create Document'")
-        let cell = app.collectionViews.cells.matching(predicate).element
-        
-        XCTAssertTrue(cell.exists)
-        
-        wait( reason: "wait before open diagram", timeout: 3.0 )
-
-        cell.tap()
-    
-//        XCTAssertTrue( app.tables.element.waitForExistence(timeout: 10) )
-        XCTAssertTrue( app.buttons["openai"].waitForExistence(timeout: 10) )
-        XCTAssertTrue( app.buttons["editor"].waitForExistence(timeout: 10) )
-        XCTAssertTrue( app.buttons["diagram"].waitForExistence(timeout: 10) )
-
-        app.buttons["diagram"].tap()
-        app.buttons["openai"].tap()
-
+    func testAISettings() throws {
+        let app = XCUIApplication()
+        openAIEditor(in: app)
         XCTAssertTrue( app.buttons["openai_settings"].waitForExistence(timeout: 10) )
         app.buttons["openai_settings"].tap()
 
-        XCTAssertTrue( app.secureTextFields["secure_toggle_field_apikey"].waitForExistence(timeout: 10) )
-        XCTAssertTrue( app.secureTextFields["secure_toggle_field_orgid"].exists )
-        
+        let provider = app.buttons["ai_provider_summary"]
+        provider.tap()
+        app.buttons["System"].tap()
+        app.buttons["Save"].tap()
+        XCTAssertEqual(provider.label, "SYSTEM (BUILT-IN MODEL)")
+
+        provider.tap()
+        app.buttons["OpenAI"].tap()
+        let key = "secure_toggle_field_apikey(optional)"
+        XCTAssertTrue(app.secureTextFields[key].exists)
+        app.buttons["Show API key"].tap()
+        XCTAssertTrue(app.textFields[key].exists)
+        app.buttons["Hide API key"].tap()
+        XCTAssertTrue(app.secureTextFields[key].exists)
+        app.buttons["Cancel"].tap()
+        XCTAssertEqual(provider.label, "SYSTEM (BUILT-IN MODEL)")
+
+        provider.tap()
+        app.buttons["OpenAI"].tap()
+        let url = try XCTUnwrap(app.textFields["Provider URL"].value as? String)
+        app.buttons["Save"].tap()
+        XCTAssertEqual(provider.label, "OPENAI (\(url))")
+    }
+
+    func testOpenAI() throws {
+        let app = XCUIApplication()
+        self.app = app
+        openAIEditor(in: app)
         XCTAssertTrue( app.buttons["openai_prompt"].waitForExistence(timeout: 10) )
         app.buttons["openai_prompt"].tap()
         

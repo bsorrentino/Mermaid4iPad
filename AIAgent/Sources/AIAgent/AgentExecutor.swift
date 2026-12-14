@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import FoundationModels
 import OSLog
 import LangGraph
 
@@ -93,7 +94,7 @@ func describeDiagramImage<T:AgentExecutorDelegate>( state: AgentExecutorState,
         
         await delegate.progress( "diagram type\n '\(diagram.type)'")
         
-        return [ "diagram": result ]
+        return [ "diagram": diagram ]
         
     }
         
@@ -229,28 +230,18 @@ public func translateDrawingToMermaid<T:AgentExecutorDelegate>( imageValue: Diag
 }
 
 
-public func updateDiagram(  withModel model: AIModel,
-                            input: String,
-                            withInstruction instruction: String ) async throws -> String? {
-    
-    /*
-    let system_prompt = try loadPromptFromBundle(fileName: "update_diagram_prompt")
-    
-    let query = ChatQuery(messages: [
-        .system(.init(content: system_prompt)),
-        .assistant(.init( content: input)),
-        .user(.init(content: .string(instruction)))
-    ], model: model, temperature: 0.0, topP: 1.0)
+@MainActor
+public func updateDiagram(withModel model: AIModel,
+                          input: String,
+                          withInstruction instruction: String) async throws -> String? {
+    let instructions = try loadPromptFromBundle(fileName: "update_diagram_prompt")
+    let session = try model.session(instructions: instructions)
+    let response = try await session.respond(to: """
+        Current Mermaid diagram:
+        \(input)
 
-    let chat = try await openAI.chats(query: query)
-
-    let result = chat.choices[0].message.content
-
-    if case .string(let content) = result {
-        
-        return content
-    }
-    */
-    return nil
-
+        Requested change:
+        \(instruction)
+        """)
+    return response.content
 }

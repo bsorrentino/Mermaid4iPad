@@ -31,23 +31,11 @@ struct DiagramTranslatorAgent {
         encoder.outputFormatting = .withoutEscapingSlashes
         let diagramDescriptionAsJson = String(decoding: try encoder.encode(diagramDescription), as: UTF8.self)
 
-        if( model != .system ) {
-            if let prompt = try? loadPromptFromBundle(fileName: "openai.\(diagramType)_prompt") {
-                return prompt
-                    .replacingOccurrences(of: "{diagram_description}", with: diagramDescriptionAsJson)
-            }
-
-        }
-
-        let prompt = try loadPromptFromBundle(fileName: "system.\(diagramType)_prompt")
-        return prompt
-            .replacingOccurrences(of: "{diagram_description}", with: diagramDescriptionAsJson)
-            
-        
-        
+        let filename = diagramType == "generic" ? "generic_diagram_prompt" : "system.\(diagramType)_diagram_prompt"
+        let prompt = try loadPromptFromBundle(fileName: filename)
+        return prompt.replacingOccurrences(of: "{diagram_description}", with: diagramDescriptionAsJson)
     }
-    
-    
+
     /// Removes an enclosing Markdown fence while preserving unfenced responses.
     /// - Parameter response: The complete model response, optionally fenced with a language tag.
     /// - Returns: The contents of a complete fenced block, or the original response if no enclosing fence exists.
@@ -74,36 +62,12 @@ struct DiagramTranslatorAgent {
     func generate( diagramDescription: DiagramDescription, streaming: Bool = false ) async throws -> Response {
         
         // Create a session per request so each submission has an independent transcript.
-        let session: LanguageModelSession
-        let prompt: String
-        switch model {
-        case .system:
-            guard SystemLanguageModel.default.isAvailable else {
-                throw _EX("System Model Unavailable")
-            }
-            session = LanguageModelSession(model: SystemLanguageModel.default) {
-                
-                loadPromptFromBundle(fileName: "system.sequence_diagram_context",
-                                     orElse: "you are my expert of Memaid Sequence Diagram")
-            }
-            prompt = try loadinstruction(diagramDescription: diagramDescription)
-        case .openAIcompliant( let url, let model, let headers):
-            guard let url = URL(string: url) else {
-                throw _EX("Invalid Model URL")
-            }
-            let model = ChatCompletionsLanguageModel(name: model,
-                                                     url: url,
-                                                     additionalHeaders: headers,
-                                                     supportsGuidedGeneration: true)
-            session = LanguageModelSession(model: model) {
-                
-                loadPromptFromBundle(fileName: "openai.sequence_diagram_context",
-                                     orElse: "you are my expert of Memaid Sequence Diagram")
-                
-            }
-            prompt = try loadinstruction(diagramDescription: diagramDescription)
-        }
-        
+        let provider = model == .system ? "system" : "openai"
+        let context = loadPromptFromBundle(fileName: "\(provider).sequence_diagram_context",
+                                           orElse: "You are a Mermaid diagram expert.")
+        let session = try model.session(instructions: context)
+        let prompt = try loadinstruction(diagramDescription: diagramDescription)
+
         if( streaming ) {
             
             let options = GenerationOptions( /*samplingMode: .greedy , temperature: 0.0*/)

@@ -4,6 +4,10 @@
 //
 //  Created by bsorrentino on 10/12/2026.
 //
+import Foundation
+import FoundationModels
+import FoundationModelsUtilities
+
 public enum AIModel: Equatable {
     /// Apple's on-device system model.
     case system
@@ -32,3 +36,20 @@ public func openAI( model:String, apiKey: String ) -> AIModel {
             "Authorization": "Bearer \(apiKey)"])
 }
 
+
+extension AIModel {
+    @MainActor
+    func session(instructions: String = "") throws -> LanguageModelSession {
+        switch self {
+        case .system:
+            guard SystemLanguageModel.default.isAvailable else {
+                throw _EX("System model unavailable")
+            }
+            return LanguageModelSession(model: SystemLanguageModel.default, instructions: instructions)
+        case let .openAIcompliant(endpoint, name, headers):
+            guard let url = URL(string: endpoint) else { throw _EX("Invalid provider URL") }
+            let model = ChatCompletionsLanguageModel(name: name, url: url, additionalHeaders: headers)
+            return LanguageModelSession(model: model, instructions: instructions)
+        }
+    }
+}

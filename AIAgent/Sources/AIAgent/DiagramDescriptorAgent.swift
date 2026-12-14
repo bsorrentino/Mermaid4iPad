@@ -44,24 +44,7 @@ struct DiagramDescriptorAgent {
     func generate( image: DiagramImageValue, streaming: Bool = false) async throws -> Response {
         
         // Create a session per request so each submission has an independent transcript.
-        let session: LanguageModelSession
-        switch model {
-        case .system:
-            guard SystemLanguageModel.default.isAvailable else {
-                throw _EX("System model Unavailable")
-            }
-            session = LanguageModelSession(model: SystemLanguageModel.default)
-        case .openAIcompliant( let url, let model, let headers ):
-            
-            guard let url = URL(string:url) else {
-                throw _EX("Invalid Model URL")
-            }
-            let model = ChatCompletionsLanguageModel(name: model,
-                                                     url: url,
-                                                     additionalHeaders: headers,
-                                                     supportsGuidedGeneration: true)
-            session = LanguageModelSession(model: model)
-        }
+        let session = try model.session()
 
         // Images use the diagram schema; text-only requests retain their original response.
         

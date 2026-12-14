@@ -21,9 +21,8 @@ struct OpenAIView<DrawingView :View> : View {
     @ObservedObject var document: MermaidObservableDocument
     @State var instruction:String = ""
     @State private var tabs: Tab = .Prompt
-    @State private var hideOpenAISecrets = true
+    @State private var isSettingsPresented = false
     @State private var isDrawingPresented = false
-    @EnvironmentObject var networkService: NetworkObservableService
     
     @FocusState private var promptInFocus: Bool
     
@@ -47,27 +46,23 @@ struct OpenAIView<DrawingView :View> : View {
                     Label( "Drawing", systemImage: "pencil.circle")
                 }
                 .accessibilityIdentifier("openai_drawing")
-                .disabled( !service.isSettingsValid )
                 
                 Button( action: { tabs = .Prompt } ) {
                     Label( "Prompt", systemImage: "keyboard.onehanded.right")
                 }
                 .accessibilityIdentifier("openai_prompt")
-                .disabled( !service.isSettingsValid )
 
 //                Divider().frame(height: 20 )
                 Button( action: { tabs = .PromptHistory } ) {
                     Label( "History", systemImage: "clock")
                 }
                 .accessibilityIdentifier("openai_history")
-                .disabled( !service.isSettingsValid )
                 
 //                Divider().frame(height: 20 )
                 Button( action: { tabs = .Result } ) {
                     Label( "Result", systemImage: "doc.plaintext")
                 }
                 .accessibilityIdentifier("openai_result")
-                .disabled( !service.isSettingsValid )
                 
                 Divider()
                     .background( .blue)
@@ -85,7 +80,6 @@ struct OpenAIView<DrawingView :View> : View {
             }
             if case .Result = tabs {
                 Result_Fragment
-                    .disabled( !service.isSettingsValid )
             }
             if case .PromptHistory = tabs {
                 HistoryPrompts_Fragment
@@ -93,12 +87,11 @@ struct OpenAIView<DrawingView :View> : View {
             if case .Settings = tabs {
                 Settings_Fragment
             }
+
         }
         .padding( EdgeInsets(top: 0, leading: 5, bottom: 5, trailing: 0))
-        .onAppear {
-            if( !service.isSettingsValid ) {
-                tabs = .Settings
-            }
+        .sheet(isPresented: $isSettingsPresented) {
+            AISettingsView(settings: service.settings, save: service.save)
         }
         .fullScreenCover(isPresented: $isDrawingPresented ) {
             drawingView()
@@ -193,7 +186,6 @@ extension OpenAIView {
                     })
                     .disabled( isEditing )
                     .accessibilityIdentifier("openai_submit")
-                    .networkEnabled(networkService)
                 }
             }
             .padding(EdgeInsets( top: 10, leading: 0, bottom: 5, trailing: 10))
@@ -242,64 +234,81 @@ extension OpenAIView {
     
 }
 
-// MARK: Settings Extension
 extension OpenAIView {
-   
     var Settings_Fragment: some View {
-        ZStack(alignment: .bottomTrailing ) {
-            // [How to scroll a Form to a specific UI element in SwiftUI](https://stackoverflow.com/a/65777080/521197)
-            ScrollViewReader { p in
-                Form {
-                    Section {
-                        SecureToggleField( "Api Key", value: $service.inputApiKey, hidden: hideOpenAISecrets)
-                    }
-                    header: {
-                        HStack {
-                            Text("OpenAI Secrets")
-                            HideToggleButton(hidden: $hideOpenAISecrets)
-                        }
-                        .id( "openai-secret")
-                        
-                    }
-                    footer: {
-                        HStack {
-                            Spacer()
-                            Text("these data will be stored in onboard secure keychain")
-                            Spacer()
-                        }
-                    }
-                                        
-                }
+        List {
+            Button(service.providerSummary) {
+                isSettingsPresented = true
             }
-            HStack {
-                Button( action: {
-                    service.resetSettings()
-                },
-                label: {
-                    Label( "Clear", systemImage: "xmark")
-                })
-                Button( action: {
-                    service.commitSettings()
-                    tabs = .Prompt
-                    promptInFocus = true
-                    
-                },
-                label: {
-                    Label( "Save", systemImage: "arrow.right")
-                })
-                .disabled( service.inputApiKey.isEmpty )
-            }
-            .padding()
+            .accessibilityIdentifier("ai_provider_summary")
+            .accessibilityHint("Opens AI Settings")
         }
-        
     }
-    
 }
 
+private struct AISettingsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var draft: OpenAIObservableService.Settings
+    @State private var isKeyHidden = true
+    let save: (OpenAIObservableService.Settings) -> Void
 
+    init(settings: OpenAIObservableService.Settings, save: @escaping (OpenAIObservableService.Settings) -> Void) {
+        _draft = State(initialValue: settings)
+        self.save = save
+    }
 
-
-
+    var body: some View {
+        NavigationStack {
+            Form {
+                Picker("Provider", selection: $draft.provider) {
+                    Text("System").tag(OpenAIObservableService.Provider.system)
+                    Text("OpenAI").tag(OpenAIObservableService.Provider.openAI)
+                }
+                .pickerStyle(.segmented)
+                if draft.provider == .openAI {
+                    Section("Connection") {
+                        VStack(alignment: .leading) {
+                            Text("Provider URL")
+                            TextField("https://api.openai.com/v1", text: $draft.url).accessibilityLabel("Provider URL")
+                                .keyboardType(.URL)
+                        }
+                        HStack {
+                            SecureToggleField("API key (optional)", value: $draft.apiKey, hidden: isKeyHidden)
+                            HideToggleButton(hidden: $isKeyHidden)
+                                .accessibilityLabel(isKeyHidden ? "Show API key" : "Hide API key")
+                        }
+                    }
+                    Section("Models") {
+                        VStack(alignment: .leading) {
+                            Text("Vision model")
+                            TextField("Model name", text: $draft.visionModel).accessibilityLabel("Vision model")
+                        }
+                        VStack(alignment: .leading) {
+                            Text("Thinking model")
+                            TextField("Model name", text: $draft.thinkingModel).accessibilityLabel("Thinking model")
+                        }
+                    }
+                }
+            }
+            .formStyle(.grouped)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .navigationTitle("AI Settings")
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("Cancel", systemImage: "xmark") { dismiss() }
+                        .labelStyle(.iconOnly)
+                    Button("Save", systemImage: "checkmark") {
+                        save(draft)
+                        dismiss()
+                    }
+                    .labelStyle(.iconOnly)
+                    .disabled(!draft.isValid)
+                }
+            }
+        }
+    }
+}
 
 #Preview {
     
@@ -336,6 +345,5 @@ extension OpenAIView {
                        drawingView: {
                             FullScreenModalView()
                         })
-    .environmentObject( NetworkObservableService() )
             .frame(height: 200)
 }

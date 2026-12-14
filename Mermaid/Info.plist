@@ -8,6 +8,13 @@
 	<string>$(DEMO_MODE)</string>
 	<key>SAVE_DRAWING_IMAGE</key>
 	<string>$(SAVE_DRAWING_IMAGE)</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connect to the AI provider you selected on your local network to process diagrams.</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>This app requires access to the photo library to let you pick diagram picture for your gallery.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
