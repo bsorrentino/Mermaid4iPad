@@ -36,21 +36,6 @@ struct DiagramTranslatorAgent {
         return prompt.replacingOccurrences(of: "{diagram_description}", with: diagramDescriptionAsJson)
     }
 
-    /// Removes an enclosing Markdown fence while preserving unfenced responses.
-    /// - Parameter response: The complete model response, optionally fenced with a language tag.
-    /// - Returns: The contents of a complete fenced block, or the original response if no enclosing fence exists.
-    private func sanitize(_ response: String) -> String {
-        let trimmed = response.trimmingCharacters(in: .whitespacesAndNewlines)
-        // Require both fence lines so incomplete responses remain unchanged.
-        guard let openingEnd = trimmed.firstIndex(of: "\n"),
-              trimmed[..<openingEnd].hasPrefix("```"),
-              let closingStart = trimmed.range(of: "\n```", options: .backwards),
-              closingStart.lowerBound >= openingEnd,
-              trimmed[closingStart.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            return response
-        }
-        return String(trimmed[trimmed.index(after: openingEnd)..<closingStart.lowerBound])
-    }
 
     /// Generates a Mermaid response in an independent session and removes enclosing Markdown fences.
     /// - Parameters:

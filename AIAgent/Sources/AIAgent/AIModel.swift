@@ -26,17 +26,6 @@ extension AIModel: CustomStringConvertible {
     }
 }
 
-public func ollama( model:String ) -> AIModel {
-    AIModel.openAIcompliant(url:"http://127.0.0.1:11434/v1", model:model, headers:[:])
-}
-
-public func openAI( model:String, apiKey: String ) -> AIModel {
-    AIModel.openAIcompliant( url:"https://api.openai.com/v1", model:model, headers: [
-            "Content-Type": "application/json",
-            "Authorization": "Bearer \(apiKey)"])
-}
-
-
 extension AIModel {
     @MainActor
     func session(instructions: String = "") throws -> LanguageModelSession {
@@ -53,3 +42,32 @@ extension AIModel {
         }
     }
 }
+
+/// Removes an enclosing Markdown fence while preserving unfenced responses.
+/// - Parameter response: The complete model response, optionally fenced with a language tag.
+/// - Returns: The contents of a complete fenced block, or the original response if no enclosing fence exists.
+func sanitize(_ response: String) -> String {
+    let trimmed = response.trimmingCharacters(in: .whitespacesAndNewlines)
+    // Require both fence lines so incomplete responses remain unchanged.
+    guard let openingEnd = trimmed.firstIndex(of: "\n"),
+          trimmed[..<openingEnd].hasPrefix("```"),
+          let closingStart = trimmed.range(of: "\n```", options: .backwards),
+          closingStart.lowerBound >= openingEnd,
+          trimmed[closingStart.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+        return response
+    }
+    return String(trimmed[trimmed.index(after: openingEnd)..<closingStart.lowerBound])
+}
+
+public func ollama( model:String ) -> AIModel {
+    AIModel.openAIcompliant(url:"http://127.0.0.1:11434/v1", model:model, headers:[:])
+}
+
+public func openAI( model:String, apiKey: String ) -> AIModel {
+    AIModel.openAIcompliant( url:"https://api.openai.com/v1", model:model, headers: [
+            "Content-Type": "application/json",
+            "Authorization": "Bearer \(apiKey)"])
+}
+
+
+

@@ -235,13 +235,16 @@ public func updateDiagram(withModel model: AIModel,
                           input: String,
                           withInstruction instruction: String) async throws -> String? {
     let instructions = try loadPromptFromBundle(fileName: "update_diagram_prompt")
+    
     let session = try model.session(instructions: instructions)
-    let response = try await session.respond(to: """
+    
+    let response = try await session.respond { """
         Current Mermaid diagram:
         \(input)
-
+        
         Requested change:
         \(instruction)
-        """)
-    return response.content
+        """
+    }
+    return sanitize(response.content)
 }
