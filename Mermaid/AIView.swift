@@ -313,7 +313,15 @@ private struct AISettingsView: View {
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
             .navigationTitle("AI Settings")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                // A custom title keeps the AI symbol leading in the navigation bar.
+                ToolbarItem(placement: .principal) {
+                    Label("AI Settings", systemImage: "sparkles")
+                        .labelStyle(.titleAndIcon)
+                        .font(.headline)
+                        .accessibilityAddTraits(.isHeader)
+                }
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     //Button("Cancel", systemImage: "xmark") { dismiss() }
                     //    .labelStyle(.iconOnly)
