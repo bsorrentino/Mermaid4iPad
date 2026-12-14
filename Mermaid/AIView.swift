@@ -235,19 +235,33 @@ extension AIView {
 }
 
 extension AIView {
+    /// Presents the current provider in a grouped card over the parent's background.
+    /// The button opens the settings sheet; its decorative symbol is hidden from VoiceOver.
     var Settings_Fragment: some View {
-        HStack {
-            List {
-                Text("Select AI Provider")
-                Button(service.providerSummary) {
+        List {
+            // Keep the heading and provider together on an adaptive, subdued surface.
+            Group {
+                HStack {
+                    Image(systemName: "sparkles")
+                    Text("Select AI Provider")
+                        .font(.headline)
+                        .accessibilityHidden(true)
+                }
+                Button {
                     isSettingsPresented = true
+                } label: {
+                        Text(service.providerSummary)
+                            .multilineTextAlignment(.leading)
                 }
                 .accessibilityIdentifier("ai_provider_summary")
                 .accessibilityHint("Opens AI Settings")
             }
+            .listRowBackground(Rectangle().fill(.quaternary))
         }
-        .border(.gray)
-
+        .listStyle(.insetGrouped)
+        // Reveal the parent around the card instead of the default list canvas.
+        .scrollContentBackground(.hidden)
+        .background(.clear)
     }
 }
 
