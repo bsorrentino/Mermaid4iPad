@@ -12,7 +12,7 @@
 		A01C12992C35EF48003B6C34 /* Commons in Resources */ = {isa = PBXBuildFile; fileRef = A01C12962C35EF48003B6C34 /* Commons */; };
 		A02BB3E82B41C9430073D432 /* OpenAIObservableService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02BB3E72B41C9430073D432 /* OpenAIObservableService.swift */; };
 		A036F6902C74EED9000F6462 /* AIAgent in Frameworks */ = {isa = PBXBuildFile; productRef = A036F68F2C74EED9000F6462 /* AIAgent */; };
-		A038DB6029D489BA0032E312 /* OpenAIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A038DB5F29D489BA0032E312 /* OpenAIView.swift */; };
+		A038DB6029D489BA0032E312 /* AIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A038DB5F29D489BA0032E312 /* AIView.swift */; };
 		A04512F32B3E2D8E00CD1158 /* MermaidDrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04512F22B3E2D8E00CD1158 /* MermaidDrawingView.swift */; };
 		A06963692C74EE380025F11A /* AppSecureStorage in Frameworks */ = {isa = PBXBuildFile; productRef = A06963682C74EE380025F11A /* AppSecureStorage */; };
 		A069636B2C74EE380025F11A /* MermaidPreview in Frameworks */ = {isa = PBXBuildFile; productRef = A069636A2C74EE380025F11A /* MermaidPreview */; };
@@ -68,7 +68,7 @@
 		A02BB3E72B41C9430073D432 /* OpenAIObservableService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIObservableService.swift; sourceTree = "<group>"; };
 		A036CC402A0FC67C003FDB5E /* MermAIDiagramAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MermAIDiagramAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A038DB5B29D452880032E312 /* OpenAI.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = OpenAI.xcconfig; sourceTree = "<group>"; };
-		A038DB5F29D489BA0032E312 /* OpenAIView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OpenAIView.swift; sourceTree = "<group>"; };
+		A038DB5F29D489BA0032E312 /* AIView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AIView.swift; sourceTree = "<group>"; };
 		A04512F22B3E2D8E00CD1158 /* MermaidDrawingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MermaidDrawingView.swift; sourceTree = "<group>"; };
 		A062BBEF2C53F75100452114 /* MermaidPreview */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = MermaidPreview; sourceTree = "<group>"; };
 		A074F6982A16D40500061398 /* OpenAI.prod.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = OpenAI.prod.xcconfig; sourceTree = "<group>"; };
@@ -213,7 +213,7 @@
 				A0D3C64D28984A0E000838D7 /* MermaidDocumentView+Ace.swift */,
 				A04512F22B3E2D8E00CD1158 /* MermaidDrawingView.swift */,
 				A0A42A75289ABC2D00E929EB /* MermaidDiagramView.swift */,
-				A038DB5F29D489BA0032E312 /* OpenAIView.swift */,
+				A038DB5F29D489BA0032E312 /* AIView.swift */,
 				A0BFBA9C290D551F008340E3 /* Localizable.strings */,
 				A0D3C64F28984A10000838D7 /* Assets.xcassets */,
 				A082CAFF2A9A68D80055D6D6 /* Settings.bundle */,
@@ -403,7 +403,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A038DB6029D489BA0032E312 /* OpenAIView.swift in Sources */,
+				A038DB6029D489BA0032E312 /* AIView.swift in Sources */,
 				A04512F32B3E2D8E00CD1158 /* MermaidDrawingView.swift in Sources */,
 				A02BB3E82B41C9430073D432 /* OpenAIObservableService.swift in Sources */,
 				A0A42A79289AC37C00E929EB /* MermaidObservableDocument.swift in Sources */,

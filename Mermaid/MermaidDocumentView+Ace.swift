@@ -72,7 +72,7 @@ struct MermaidDocumentViewAce : View  {
                 
             }
             if isOpenAIVisible /* && interfaceOrientation.value.isPortrait */ {
-                OpenAIView( service: openAIService,
+                AIView( service: openAIService,
                             document: document,
                             drawingView:  { DiagramDrawingView } )
                 .frame( height: 200 )

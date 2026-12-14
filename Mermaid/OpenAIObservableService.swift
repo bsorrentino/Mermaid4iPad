@@ -64,8 +64,8 @@ class OpenAIObservableService : ObservableObject {
 
     var providerSummary: String {
         switch provider {
-        case .system: return "SYSTEM (BUILT-IN MODEL)"
-        case .openAI: return "OPENAI (\(providerURL))"
+        case .system: return "System Model"
+        case .openAI: return "OpenAI Compatible: (\(providerURL))"
         }
     }
 

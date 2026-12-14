@@ -8,7 +8,7 @@
 import SwiftUI
 import Commons
 
-struct OpenAIView<DrawingView :View> : View {
+struct AIView<DrawingView :View> : View {
     
     enum Tab {
         case Prompt
@@ -102,7 +102,7 @@ struct OpenAIView<DrawingView :View> : View {
 }
 
 // MARK: Prompt Extension
-extension OpenAIView {
+extension AIView {
     
     
     var Prompt_Fragment: some View {
@@ -196,7 +196,7 @@ extension OpenAIView {
 }
 
 // MARK: History Extension
-extension OpenAIView {
+extension AIView {
     
     var HistoryPrompts_Fragment: some View {
         
@@ -216,7 +216,7 @@ extension OpenAIView {
 }
 
 // MARK: Result Extension
-extension OpenAIView {
+extension AIView {
     
     var Result_Fragment: some View {
         HStack {
@@ -234,15 +234,20 @@ extension OpenAIView {
     
 }
 
-extension OpenAIView {
+extension AIView {
     var Settings_Fragment: some View {
-        List {
-            Button(service.providerSummary) {
-                isSettingsPresented = true
+        HStack {
+            List {
+                Text("Select AI Provider")
+                Button(service.providerSummary) {
+                    isSettingsPresented = true
+                }
+                .accessibilityIdentifier("ai_provider_summary")
+                .accessibilityHint("Opens AI Settings")
             }
-            .accessibilityIdentifier("ai_provider_summary")
-            .accessibilityHint("Opens AI Settings")
         }
+        .border(.gray)
+
     }
 }
 
@@ -296,8 +301,8 @@ private struct AISettingsView: View {
             .navigationTitle("AI Settings")
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
-                    Button("Cancel", systemImage: "xmark") { dismiss() }
-                        .labelStyle(.iconOnly)
+                    //Button("Cancel", systemImage: "xmark") { dismiss() }
+                    //    .labelStyle(.iconOnly)
                     Button("Save", systemImage: "checkmark") {
                         save(draft)
                         dismiss()
@@ -335,7 +340,7 @@ private struct AISettingsView: View {
         
     }
     
-    return OpenAIView( service: OpenAIObservableService(),
+    return AIView( service: OpenAIObservableService(),
                        document: MermaidObservableDocument(
                             document:.constant(MermaidDocument(text: """
                         @startuml
