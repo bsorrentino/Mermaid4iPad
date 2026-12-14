@@ -76,7 +76,7 @@ struct MermaidDocumentViewAce : View  {
                             document: document,
                             drawingView:  { DiagramDrawingView } )
                 .frame( height: 200 )
-                .onChange(of: openAIService.status ) { newStatus in
+                .onChange(of: openAIService.status) { _, newStatus in
                     if( .Ready == newStatus ) {
                         // Force rendering editor view
                         //                            print( "FORCE RENDERING OF EDITOR VIEW")
@@ -86,7 +86,7 @@ struct MermaidDocumentViewAce : View  {
                 
             }
         }
-        .onChange(of: document.text ) { _ in
+        .onChange(of: document.text) {
             saving = true
             document.requestToSave()
         }

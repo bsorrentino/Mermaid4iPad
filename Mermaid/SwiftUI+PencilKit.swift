@@ -8,6 +8,7 @@
 import SwiftUI
 import PencilKit
 
+/// Hosts the PencilKit canvas, scroll view, and tool picker on the main actor.
 class UIDrawingViewController : UIViewController, UIScrollViewDelegate {
     
     var canvas: PKCanvasView
@@ -45,15 +46,21 @@ class UIDrawingViewController : UIViewController, UIScrollViewDelegate {
         view.addSubview(scrollView)
     }
     
+    /// Configures the drawing surface once when the controller loads its view.
     private func setupCanvasView() {
+        // Configure drawing input before embedding the canvas in the scroll view.
         picker.showsDrawingPolicyControls = false
         canvas.isOpaque = false
         canvas.drawingPolicy = .pencilOnly
-        
-        updateAppearance( for: UITraitCollection.current.userInterfaceStyle )
-        
         scrollView.addSubview(canvas)
         scrollView.contentSize = canvas.frame.size
+
+        // Registration only delivers changes, so apply the initial appearance here.
+        updateAppearance(for: traitCollection.userInterfaceStyle)
+        registerForTraitChanges(UITraitCollection.systemTraitsAffectingColorAppearance) {
+            (controller: UIDrawingViewController, _: UITraitCollection) in
+            controller.updateAppearance(for: controller.traitCollection.userInterfaceStyle)
+        }
     }
     
     private func updateAppearance(for userInterfaceStyle: UIUserInterfaceStyle) {
@@ -76,15 +83,6 @@ class UIDrawingViewController : UIViewController, UIScrollViewDelegate {
     }
     
     
-    override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        
-        // Check if the user interface style has changed
-        if traitCollection.hasDifferentColorAppearance(comparedTo: previousTraitCollection) {
-            updateAppearance(for: traitCollection.userInterfaceStyle)
-        }
-    }
-
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         scrollView.frame = view.bounds
