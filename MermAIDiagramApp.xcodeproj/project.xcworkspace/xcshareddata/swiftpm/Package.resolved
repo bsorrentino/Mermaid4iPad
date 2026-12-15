@@ -10,9 +10,18 @@
       }
     },
     {
+      "identity" : "langgraph-foundationmodels",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/bsorrentino/LangGraph-FoundationModels.git",
+      "state" : {
+        "branch" : "main",
+        "revision" : "e8b63b5926efe10686bdc49ee28be6077777350b"
+      }
+    },
+    {
       "identity" : "langgraph-swift",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/bsorrentino/LangGraph-Swift.git",
+      "location" : "https://github.com/bsorrentino/LangGraph-Swift",
       "state" : {
         "branch" : "main",
         "revision" : "18cbf4542ac90f73952d8a9c9398d6b3b5de3f25"

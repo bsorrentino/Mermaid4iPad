@@ -16,8 +16,7 @@ let package = Package(
             targets: ["AIAgent"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/bsorrentino/LangGraph-Swift.git", branch: "main"),
-        .package(url: "https://github.com/apple/foundation-models-utilities", from: "1.1.0")
+        .package(url: "https://github.com/bsorrentino/LangGraph-FoundationModels.git", branch: "main"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -25,9 +24,8 @@ let package = Package(
         .target(
             name: "AIAgent", 
             dependencies: [
-                .product(name: "FoundationModelsUtilities", package: "foundation-models-utilities"),
-                .product(name: "LangGraph", package: "LangGraph-Swift")
-            ], resources: [ .process("Resources")]),
+                .product(name: "LangGraphFoundationModels", package: "LangGraph-FoundationModels")
+                ], resources: [ .process("Resources")]),
         .testTarget(
             name: "AIAgentTests",
             dependencies: ["AIAgent"]),
