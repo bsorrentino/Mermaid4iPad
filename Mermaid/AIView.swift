@@ -284,7 +284,16 @@ private struct AISettingsView: View {
                     Text("OpenAI").tag(OpenAIObservableService.Provider.openAI)
                 }
                 .pickerStyle(.segmented)
-                if draft.provider == .openAI {
+                if draft.provider == .system {
+                    // The on-device model requires no connection settings.
+                    Section {
+                            Text("On-device Apple Foundation Model")
+                                .font(.title2.weight(.semibold))
+                                .multilineTextAlignment(.center)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical)
+                    }
+                } else {
                     Section("Connection") {
                         VStack(alignment: .leading) {
                             Text("Provider URL")

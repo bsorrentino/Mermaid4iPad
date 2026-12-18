@@ -6,9 +6,8 @@
 //
 
 import XCTest
-import OpenAI
 import AIAgent
-@testable import MermaidApp
+@testable import MermAIDiagramApp
 
 extension String {
     // [How to remove all the spaces in a String?](https://stackoverflow.com/a/34940120/521197)
@@ -71,14 +70,15 @@ class MermaidTests: XCTestCase {
     func testTranslateDrawingToMermaid() async throws {
 
 
-        guard let openAIKey = readConfigString(forInfoDictionaryKey: "OPENAI_API_KEY") else {
-            fatalError( "no OPENAI_API_KEY provided!")
-        }
+        //guard let openAIKey = readConfigString(forInfoDictionaryKey: "OPENAI_API_KEY") else {
+        //    fatalError( "no OPENAI_API_KEY provided!")
+        //}
 
-        let openAI = OpenAI( configuration: OpenAI.Configuration( token: openAIKey ) )
+        //let openAI = OpenAI( configuration: OpenAI.Configuration( token: openAIKey ) )
 
         let result =  try await translateDrawingToMermaidWithDiagramDescription( fromJSONFile: "describe_generic_result",
-                                                                                 openAI: openAI,
+                                                                                 withVisionModel: AIModel.system,
+                                                                                 withModel: AIModel.system,
                                                                                  delegate: Handler() )
 
         XCTAssertNotNil(result)

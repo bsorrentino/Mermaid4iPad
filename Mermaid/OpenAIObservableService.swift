@@ -53,7 +53,7 @@ class OpenAIObservableService : ObservableObject {
     }
 
     @AppSecureStorage("openaikey") private var openAIKey: String?
-    @AppStorage("aiProvider") private var provider: Provider = .openAI
+    @AppStorage("aiProvider") private var provider: Provider = .system
     @AppStorage("aiProviderURL") private var providerURL = "https://api.openai.com/v1"
     @AppStorage("openaiModel") private var thinkingModel = "gpt-6-astra"
     @AppStorage("visionModel") private var visionModel = "gpt-6-sol"

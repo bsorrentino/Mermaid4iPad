@@ -315,7 +315,7 @@ final class MermaidAppUITests: XCTestCase {
         provider.tap()
         app.buttons["System"].tap()
         app.buttons["Save"].tap()
-        XCTAssertEqual(provider.label, "SYSTEM (BUILT-IN MODEL)")
+        XCTAssertEqual(provider.label, "System Model")
 
         provider.tap()
         app.buttons["OpenAI"].tap()
