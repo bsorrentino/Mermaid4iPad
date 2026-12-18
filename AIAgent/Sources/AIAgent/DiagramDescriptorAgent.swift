@@ -10,6 +10,7 @@ import FoundationModels
 import FoundationModelsUtilities
 import Foundation
 import ImageIO
+import LangGraphFoundationModels
 
 private func makeCGImage(from data: Data) -> CGImage? {
     guard let source = CGImageSourceCreateWithData(data as CFData, nil),
@@ -22,6 +23,7 @@ private func makeCGImage(from data: Data) -> CGImage? {
 /// Selects the model used for a single, independent generation request.
 struct DiagramDescriptorAgent {
 
+    
     /// A response is either ordinary text or a structured diagram.
     enum Response {
         case diagram(DiagramDescription)
@@ -44,7 +46,7 @@ struct DiagramDescriptorAgent {
     func generate( image: DiagramImageValue, streaming: Bool = false) async throws -> Response {
         
         // Create a session per request so each submission has an independent transcript.
-        let session = try model.session()
+        let session = LanguageModelSession(model: try model.asLanguageModel())
 
         // Images use the diagram schema; text-only requests retain their original response.
         
@@ -101,7 +103,7 @@ struct DiagramDescriptorAgent {
 @Generable
 private struct GeneratedDiagram {
     @Guide(description: "The type of diagram")
-    var type: String
+    var type: DiagramType
     @Guide(description: "The diagram title")
     var title: String
     @Guide(description: "Named elements and their shapes")

@@ -52,8 +52,14 @@ enum DiagramNLPDescription : Codable {
     }
 }
 
+@Generable
+public enum DiagramType : Codable {
+    case sequence
+    case generic
+}
+
 public struct DiagramDescription : Codable {
-    var type: String
+    var type: DiagramType
     var title: String
     var participants: [DiagramParticipant]
     var relations: [DiagramRelation]

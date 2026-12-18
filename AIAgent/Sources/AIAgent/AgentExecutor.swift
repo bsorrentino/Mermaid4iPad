@@ -8,7 +8,9 @@
 import Foundation
 import FoundationModels
 import OSLog
+import FoundationModelsUtilities
 import LangGraph
+import LangGraphFoundationModels
 
 fileprivate let _log = Logger(subsystem: "org.bsc.langgraph", category: "agentexecutor")
     
@@ -156,10 +158,9 @@ func routeDiagramTranslation( state: AgentExecutorState ) async throws -> String
     guard let diagram = state.diagram else {
         throw CompiledGraphError.executionError("diagram is nil!")
     }
-    if diagram.type == "sequence" {
-        return "sequence"
-    } else {
-        return "generic"
+    return switch diagram.type {
+        case .sequence: "sequence"
+        case .generic: "generic"
     }
 }
 
@@ -234,15 +235,57 @@ public func translateDrawingToMermaid<T:AgentExecutorDelegate>( imageValue: Diag
 public func updateDiagram(withModel model: AIModel,
                           input: String,
                           withInstruction instruction: String) async throws -> String? {
-    let instructions = try loadPromptFromBundle(fileName: "update_diagram_prompt")
     
-    let session = try model.session(instructions: instructions)
+    struct UpdateDiagramProfile: LanguageModelSession.DynamicProfile {
+        
+        let assistant: Assistant
+        let remoteModel: any LanguageModel
+        let mermaidSyntaxSkillDef:SkillDefinition
+        
+        init( assistant: Assistant, remoteModel: any LanguageModel ) throws {
+            self.assistant = assistant
+            self.remoteModel = remoteModel
+            self.mermaidSyntaxSkillDef = try loadSkillDefinition( resource: "SKILL", bundle: .module, subdirectory: "mermaid-syntax")
+        }
+        
+        var body: some DynamicProfile {
+            
+        Profile {
+            Instructions("""
+                You are a Mermaid assistant and expert of its syntax.
+                You must answer only with diagram syntax no markdown allowed.
+                """)
+            ReadSkillReferenceTool()
+            
+            Skills(activations: assistant.activations) {
+              
+                mermaidSyntaxSkillDef.toSkill()
+            }
+            
+        }
+        .model(remoteModel)
+        //.summarizeHistory(entryThreshold: 10, model: status.summarizerModel)
+        //.rollingWindow(entries: 10)
+        //.droppingCompletedToolCalls()
+        
+      }
+    }
+
+    let assistant = Assistant()
+    
+    assistant.activations.activate("mermaid-syntax")
+    
+    let languageModel = try model.asLanguageModel()
+    
+    let session = LanguageModelSession(profile: try UpdateDiagramProfile( assistant: assistant, remoteModel: languageModel ))
     
     let response = try await session.respond { """
-        Current Mermaid diagram:
+        Update current diagram accordingly with the requested changes:
+        
+        ## Current diagram:
         \(input)
         
-        Requested change:
+        ## Requested changes:
         \(instruction)
         """
     }

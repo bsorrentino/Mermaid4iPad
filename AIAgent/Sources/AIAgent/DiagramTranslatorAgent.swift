@@ -10,6 +10,7 @@ import CoreGraphics
 import FoundationModels
 import FoundationModelsUtilities
 
+
 /// Selects the model used for a single, independent generation request.
 struct DiagramTranslatorAgent {
     
@@ -19,20 +20,24 @@ struct DiagramTranslatorAgent {
     }
     
     var model: AIModel
-    var diagramType: String
     init( _ model: AIModel, diagramType: String  ) {
         self.model = model
-        self.diagramType = diagramType
     }
 
-    private func loadinstruction( diagramDescription: DiagramDescription ) throws -> String {
+    private func loadPrompt( diagramDescription: DiagramDescription ) throws -> String {
+        
         
         let encoder = JSONEncoder()
         encoder.outputFormatting = .withoutEscapingSlashes
         let diagramDescriptionAsJson = String(decoding: try encoder.encode(diagramDescription), as: UTF8.self)
 
-        let filename = diagramType == "generic" ? "generic_diagram_prompt" : "system.\(diagramType)_diagram_prompt"
+        let filename = switch(diagramDescription.type) {
+        case .sequence: "sequence_diagram_prompt"
+        case .generic: "generic_diagram_prompt"
+        } 
+        
         let prompt = try loadPromptFromBundle(fileName: filename)
+        
         return prompt.replacingOccurrences(of: "{diagram_description}", with: diagramDescriptionAsJson)
     }
 
@@ -46,12 +51,34 @@ struct DiagramTranslatorAgent {
     @MainActor
     func generate( diagramDescription: DiagramDescription, streaming: Bool = false ) async throws -> Response {
         
+        struct TranslateDiagramProfile: LanguageModelSession.DynamicProfile {
+            
+            let remoteModel: any LanguageModel
+            init( remoteModel: any LanguageModel ) throws {
+                self.remoteModel = remoteModel
+            }
+            
+            var body: some DynamicProfile {
+                
+            Profile {
+                Instructions("""
+                You are a Mermaid assistant and expert of its syntax.
+                You must answer only with diagram syntax no markdown allowed.
+                """)
+                
+            }
+            .model(remoteModel)
+            //.summarizeHistory(entryThreshold: 10, model: status.summarizerModel)
+            //.rollingWindow(entries: 10)
+            //.droppingCompletedToolCalls()
+            
+          }
+        }
+
         // Create a session per request so each submission has an independent transcript.
-        let provider = model == .system ? "system" : "openai"
-        let context = loadPromptFromBundle(fileName: "\(provider).sequence_diagram_context",
-                                           orElse: "You are a Mermaid diagram expert.")
-        let session = try model.session(instructions: context)
-        let prompt = try loadinstruction(diagramDescription: diagramDescription)
+        let session = LanguageModelSession( profile: try TranslateDiagramProfile( remoteModel: model.asLanguageModel() ) )
+        
+        let prompt = try loadPrompt(diagramDescription: diagramDescription)
 
         if( streaming ) {
             
@@ -84,3 +111,5 @@ struct DiagramTranslatorAgent {
     }
     
 }
+
+

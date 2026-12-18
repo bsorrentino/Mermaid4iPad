@@ -7,6 +7,13 @@
 import Foundation
 import FoundationModels
 import FoundationModelsUtilities
+import LangGraphFoundationModels
+
+@Observable
+class Assistant {
+  var activations = SkillActivations()
+}
+
 
 public enum AIModel: Equatable {
     /// Apple's on-device system model.
@@ -27,20 +34,22 @@ extension AIModel: CustomStringConvertible {
 }
 
 extension AIModel {
+
     @MainActor
-    func session(instructions: String = "") throws -> LanguageModelSession {
+    func asLanguageModel() throws -> any LanguageModel {
         switch self {
         case .system:
             guard SystemLanguageModel.default.isAvailable else {
                 throw _EX("System model unavailable")
             }
-            return LanguageModelSession(model: SystemLanguageModel.default, instructions: instructions)
+            return SystemLanguageModel.default
         case let .openAIcompliant(endpoint, name, headers):
             guard let url = URL(string: endpoint) else { throw _EX("Invalid provider URL") }
-            let model = ChatCompletionsLanguageModel(name: name, url: url, additionalHeaders: headers)
-            return LanguageModelSession(model: model, instructions: instructions)
+            return ChatCompletionsLanguageModel(name: name, url: url, additionalHeaders: headers)
         }
+
     }
+
 }
 
 /// Removes an enclosing Markdown fence while preserving unfenced responses.
