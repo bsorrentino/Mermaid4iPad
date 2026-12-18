@@ -6,59 +6,43 @@
 // inspired by: [How to Display Web Page Using WKWebView](https://www.appcoda.com/swiftui-wkwebview/)
 
 import SwiftUI
-
-import SwiftUI
-import WebKit
-import Combine
-import Commons
 import MermaidPreview
 
-struct MermaidDiagramView : View {
-    @State private var diagramImage:UIImage?
-    
+/// Displays a Mermaid preview and retains its latest rendered image for sharing.
+struct MermaidDiagramView: View {
+    /// The latest preview snapshot, available after the renderer produces an image.
+    @State private var diagramImage: UIImage?
+
     var text: String?
-    @StateObject var mermaidOptions = MermaidPreview.Options()
-    
-    
+
+    /// Updates the shareable image when the preview renders a snapshot.
     var body: some View {
-        
         VStack {
-            MermaidPreview( text: text, options: mermaidOptions  )
-                
+            MermaidPreview(script: text) { image in
+                diagramImage = UIImage(cgImage: image)
+            }
         }
         .toolbar {
             ToolbarItemGroup(placement: .navigationBarTrailing) {
-//                ScaleToFitButton()
-                ShareDiagramButton()
+                shareDiagramButton
             }
         }
-        .navigationBarTitle(Text( "📈 Diagram Preview" ), displayMode: .inline)
-
+        .navigationBarTitle(Text("📈 Diagram Preview"), displayMode: .inline)
     }
-    
-}
 
-extension MermaidDiagramView {
-    
-        
-    func ShareDiagramButton() -> some View {
-        Button(action: {
-            
-            mermaidOptions.requestImage = { image in
-                    diagramImage = image
-            }
-            
-        }) {
-            ZStack {
-                Image(systemName:"square.and.arrow.up")
-                SwiftUIActivityViewController( uiImage: $diagramImage )
-            }
-            
+    /// Shares the retained snapshot on each tap once a rendered image is available.
+    @ViewBuilder
+    private var shareDiagramButton: some View {
+        if let diagramImage {
+            let image = Image(uiImage: diagramImage)
+            ShareLink(item: image, preview: SharePreview("Diagram", image: image))
+        } else {
+            Button("Share", systemImage: "square.and.arrow.up") {}
+                .disabled(true)
         }
-        
     }
-    
 }
+
 #Preview {
     NavigationStack {
         MermaidDiagramView( text: 

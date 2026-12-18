@@ -6,15 +6,14 @@
 
 import SwiftUI
 import PencilKit
-import AIAgent
 import Commons
+import AIAgent
 
 struct MermaidDrawingView: View {
     @Environment( \.colorScheme) var colorScheme
     @Environment(\.dismiss) var dismiss
     @ObservedObject var service:OpenAIObservableService
     @ObservedObject var document: MermaidObservableDocument
-    @EnvironmentObject var networkService: NetworkObservableService
     
     @State var isScrollEnabled = false
     @State var isUseDrawingTool = false
@@ -65,7 +64,6 @@ struct MermaidDrawingView: View {
                     
                 })
                 .accessibilityIdentifier("drawing_process")
-                .networkEnabled(networkService)
             }
             )
         }
@@ -167,7 +165,6 @@ extension MermaidDrawingView : AgentExecutorDelegate {
             service: OpenAIObservableService(),
             document: MermaidObservableDocument(document:.constant(MermaidDocument()), fileName:"Untitled")
         )
-        .environmentObject( NetworkObservableService() )
         
     }
 }
