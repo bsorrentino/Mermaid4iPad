@@ -7,7 +7,6 @@
 
 import Foundation
 import OSLog
-import OpenAI
 import LangGraph
 
 fileprivate let _log = Logger(subsystem: "org.bsc.langgraph", category: "agentexecutor")
@@ -33,9 +32,8 @@ fileprivate func loadDiagramFromBundle( fileName: String ) throws -> DiagramDesc
 
 public func translateDrawingToMermaidWithDiagramDescription<T:AgentExecutorDelegate>(
     fromJSONFile fileName: String,
-    withVisionModel visionModel: Model,
-    withModel model: Model,
-    openAI: OpenAI,
+    withVisionModel visionModel: AIModel,
+    withModel model: AIModel,
     delegate:T ) async throws -> String? {
     
     
@@ -48,7 +46,6 @@ public func translateDrawingToMermaidWithDiagramDescription<T:AgentExecutorDeleg
     
     return try await translateDrawingToMermaid(channels: channels,
                                                stateFactory: { AgentExecutorState($0) },
-                                               openAI: openAI,
                                                withVisionModel: visionModel,
                                                withModel: model,
                                                delegate: delegate)

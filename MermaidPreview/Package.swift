@@ -6,8 +6,8 @@ import PackageDescription
 let package = Package(
     name: "MermaidPreview",
     platforms: [
-        .iOS(.v16),
-        .macOS(.v13)
+        .macOS("27.0"),
+        .iOS("27.0"),
     ],
     products: [
         // Products define the executables and libraries a package produces, making them visible to other packages.
@@ -21,7 +21,7 @@ let package = Package(
         .target(
             name: "MermaidPreview",
             resources: [
-                .copy("_Resources")
+                //.copy("_Resources")
             ]),
         .testTarget(
             name: "MermaidPreviewTests",
