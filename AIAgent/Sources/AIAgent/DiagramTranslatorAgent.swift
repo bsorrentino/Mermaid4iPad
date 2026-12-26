@@ -20,7 +20,7 @@ struct DiagramTranslatorAgent {
     }
     
     var model: AIModel
-    init( _ model: AIModel, diagramType: String  ) {
+    init( _ model: AIModel ) {
         self.model = model
     }
 
