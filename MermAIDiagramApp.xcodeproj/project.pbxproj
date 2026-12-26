@@ -11,7 +11,6 @@
 		A01C12982C35EF48003B6C34 /* Commons in Resources */ = {isa = PBXBuildFile; fileRef = A01C12962C35EF48003B6C34 /* Commons */; };
 		A01C12992C35EF48003B6C34 /* Commons in Resources */ = {isa = PBXBuildFile; fileRef = A01C12962C35EF48003B6C34 /* Commons */; };
 		A02BB3E82B41C9430073D432 /* AIObservableService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A02BB3E72B41C9430073D432 /* AIObservableService.swift */; };
-		A036F6902C74EED9000F6462 /* AIAgent in Frameworks */ = {isa = PBXBuildFile; productRef = A036F68F2C74EED9000F6462 /* AIAgent */; };
 		A038DB6029D489BA0032E312 /* AIView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A038DB5F29D489BA0032E312 /* AIView.swift */; };
 		A04512F32B3E2D8E00CD1158 /* MermaidDrawingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A04512F22B3E2D8E00CD1158 /* MermaidDrawingView.swift */; };
 		A07866502F0EA09500CDEA77 /* AIAgent in Frameworks */ = {isa = PBXBuildFile; productRef = A078664F2F0EA09500CDEA77 /* AIAgent */; };
@@ -36,6 +35,7 @@
 		A0D3C65028984A10000838D7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0D3C64F28984A10000838D7 /* Assets.xcassets */; };
 		A0D3C65328984A10000838D7 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A0D3C65228984A10000838D7 /* Preview Assets.xcassets */; };
 		A0D3C65E28984A10000838D7 /* MermaidTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0D3C65D28984A10000838D7 /* MermaidTests.swift */; };
+		A0DCDBB030E080A200E0E446 /* AISettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0DCDBAF30E0809900E0E446 /* AISettingsView.swift */; };
 		A0EA855F2BADDB3800800522 /* XCUIElement+Gesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EA855E2BADDB3800800522 /* XCUIElement+Gesture.swift */; };
 		A0EA85612BADDB9500800522 /* XCUIApplication+Tap.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EA85602BADDB9500800522 /* XCUIApplication+Tap.swift */; };
 		A0EA85632BADDBFA00800522 /* XCTestCase+Wait.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0EA85622BADDBFA00800522 /* XCTestCase+Wait.swift */; };
@@ -93,6 +93,7 @@
 		A0D3C65428984A10000838D7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		A0D3C65928984A10000838D7 /* MermaidAIDiagramTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MermaidAIDiagramTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A0D3C65D28984A10000838D7 /* MermaidTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MermaidTests.swift; sourceTree = "<group>"; };
+		A0DCDBAF30E0809900E0E446 /* AISettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISettingsView.swift; sourceTree = "<group>"; };
 		A0EA855E2BADDB3800800522 /* XCUIElement+Gesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCUIElement+Gesture.swift"; sourceTree = "<group>"; };
 		A0EA85602BADDB9500800522 /* XCUIApplication+Tap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCUIApplication+Tap.swift"; sourceTree = "<group>"; };
 		A0EA85622BADDBFA00800522 /* XCTestCase+Wait.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+Wait.swift"; sourceTree = "<group>"; };
@@ -215,6 +216,7 @@
 				A04512F22B3E2D8E00CD1158 /* MermaidDrawingView.swift */,
 				A0A42A75289ABC2D00E929EB /* MermaidDiagramView.swift */,
 				A038DB5F29D489BA0032E312 /* AIView.swift */,
+				A0DCDBAF30E0809900E0E446 /* AISettingsView.swift */,
 				A0BFBA9C290D551F008340E3 /* Localizable.strings */,
 				A0D3C64F28984A10000838D7 /* Assets.xcassets */,
 				A082CAFF2A9A68D80055D6D6 /* Settings.bundle */,
@@ -405,6 +407,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A038DB6029D489BA0032E312 /* AIView.swift in Sources */,
+				A0DCDBB030E080A200E0E446 /* AISettingsView.swift in Sources */,
 				A04512F32B3E2D8E00CD1158 /* MermaidDrawingView.swift in Sources */,
 				A02BB3E82B41C9430073D432 /* AIObservableService.swift in Sources */,
 				A0A42A79289AC37C00E929EB /* MermaidObservableDocument.swift in Sources */,
