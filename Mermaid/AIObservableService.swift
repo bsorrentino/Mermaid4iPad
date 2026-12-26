@@ -10,7 +10,7 @@ import AppSecureStorage
 import AIAgent
 import Commons
 
-class OpenAIObservableService : ObservableObject {
+class AIObservableService : ObservableObject {
     
     enum Status : Equatable {
         case Ready
@@ -129,7 +129,7 @@ class OpenAIObservableService : ObservableObject {
 }
 
 // LangGraph Exstension
-extension OpenAIObservableService {
+extension AIObservableService {
     
     @MainActor
     func processImageWithAgents<T:AgentExecutorDelegate>( imageData: Data, delegate:T ) async -> String? {

@@ -17,7 +17,7 @@ struct AIView<DrawingView :View> : View {
         case Settings
     }
     
-    @ObservedObject var service:OpenAIObservableService
+    @ObservedObject var service:AIObservableService
     @ObservedObject var document: MermaidObservableDocument
     @State var instruction:String = ""
     @State private var tabs: Tab = .Prompt
@@ -267,11 +267,11 @@ extension AIView {
 
 private struct AISettingsView: View {
     @Environment(\.dismiss) private var dismiss
-    @State private var draft: OpenAIObservableService.Settings
+    @State private var draft: AIObservableService.Settings
     @State private var isKeyHidden = true
-    let save: (OpenAIObservableService.Settings) -> Void
+    let save: (AIObservableService.Settings) -> Void
 
-    init(settings: OpenAIObservableService.Settings, save: @escaping (OpenAIObservableService.Settings) -> Void) {
+    init(settings: AIObservableService.Settings, save: @escaping (AIObservableService.Settings) -> Void) {
         _draft = State(initialValue: settings)
         self.save = save
     }
@@ -280,8 +280,8 @@ private struct AISettingsView: View {
         NavigationStack {
             Form {
                 Picker("Provider", selection: $draft.provider) {
-                    Text("System").tag(OpenAIObservableService.Provider.system)
-                    Text("OpenAI").tag(OpenAIObservableService.Provider.openAI)
+                    Text("System").tag(AIObservableService.Provider.system)
+                    Text("OpenAI").tag(AIObservableService.Provider.openAI)
                 }
                 .pickerStyle(.segmented)
                 if draft.provider == .system {
@@ -371,7 +371,7 @@ private struct AISettingsView: View {
         
     }
     
-    return AIView( service: OpenAIObservableService(),
+    return AIView( service: AIObservableService(),
                        document: MermaidObservableDocument(
                             document:.constant(MermaidDocument(text: """
                         @startuml

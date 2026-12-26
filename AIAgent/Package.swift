@@ -25,7 +25,8 @@ let package = Package(
             name: "AIAgent", 
             dependencies: [
                 .product(name: "LangGraphFoundationModels", package: "LangGraph-FoundationModels")
-                ], resources: [
+                ],
+                resources: [
                     .copy("mermaid-syntax"),
                     .process("Resources")
                 ]),

@@ -12,7 +12,7 @@ import AIAgent
 struct MermaidDrawingView: View {
     @Environment( \.colorScheme) var colorScheme
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var service:OpenAIObservableService
+    @ObservedObject var service:AIObservableService
     @ObservedObject var document: MermaidObservableDocument
     
     @State var isScrollEnabled = false
@@ -162,7 +162,7 @@ extension MermaidDrawingView : AgentExecutorDelegate {
     NavigationStack {
         MermaidDrawingView(
             
-            service: OpenAIObservableService(),
+            service: AIObservableService(),
             document: MermaidObservableDocument(document:.constant(MermaidDocument()), fileName:"Untitled")
         )
         
