@@ -15,7 +15,7 @@ let NEW_FILE_TITLE = """
 ---
 title: untitled
 ---
-graph
+flowchart
 """
 
 class MermaidObservableDocument : ObservableObject {
