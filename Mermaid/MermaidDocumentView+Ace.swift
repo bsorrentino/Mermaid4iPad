@@ -31,7 +31,7 @@ struct MermaidDocumentViewAce : View  {
     @AppStorage("fontSize") var fontSize:Int = 15
     
     @StateObject var document: MermaidObservableDocument
-    @StateObject private var openAIService = OpenAIObservableService()
+    @StateObject private var openAIService = AIObservableService()
     
     @State var isOpenAIVisible  = false
     
